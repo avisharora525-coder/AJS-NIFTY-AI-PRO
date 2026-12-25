@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJS NIFTY AI PRO — NIFTY Market Data</title>
+<link rel="stylesheet" href="/nifty-dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">▥</span><div><b>AJS <em>NIFTY AI PRO</em></b><small>NIFTY INDEX & OPTIONS INTELLIGENCE</small></div></div>
+  <div class="top-actions"><span id="feedStatus" class="status-pill warn">CONNECTING</span><span id="marketClock">--</span><button id="refreshBtn" class="btn btn-light">Refresh</button><button id="settingsBtn" class="btn btn-light">Settings</button></div>
+</header>
+<main class="wrap">
+  <section class="hero-grid">
+    <article class="panel index-panel"><div class="panel-label">NIFTY 50 INDEX</div><div id="niftyLtp" class="big-number">WAITING</div><div id="niftyChange" class="change neutral">--</div><div id="niftyTrend" class="trend neutral">DATA WAITING</div></article>
+    <article class="panel score-panel call"><div class="panel-label">CALL SCORE</div><div id="callScore" class="score-number">--/100</div></article>
+    <article class="panel score-panel put"><div class="panel-label">PUT SCORE</div><div id="putScore" class="score-number">--/100</div></article>
+  </section>
+
+  <section class="metric-grid">
+    <article class="panel metric"><label>RSI (14)</label><b id="rsi">--</b></article>
+    <article class="panel metric"><label>PCR</label><b id="pcr">--</b></article>
+    <article class="panel metric"><label>INDIA VIX</label><b id="vix">Not connected</b></article>
+    <article class="panel metric"><label>VWAP</label><b id="vwap">--</b></article>
+    <article class="panel metric"><label>EMA 9 / 21 / 50</label><b id="emaGroup">--</b></article>
+  </section>
+
+  <section class="two-col">
+    <article class="panel"><div class="section-title">OPEN INTEREST (NEAREST EXPIRY)</div><div class="data-pair"><span>CALL OI</span><b id="callOi">--</b></div><div class="data-pair"><span>PUT OI</span><b id="putOi">--</b></div></article>
+    <article class="panel"><div class="section-title">CHANGE IN OI</div><div class="data-pair"><span>CALL ΔOI</span><b id="callOiChange">WAITING FOR SNAPSHOT</b></div><div class="data-pair"><span>PUT ΔOI</span><b id="putOiChange">WAITING FOR SNAPSHOT</b></div></article>
+  </section>
+
+  <section class="two-col">
+    <article class="panel"><div class="section-title">ATM OPTION PREMIUM</div><div class="subline">Expiry: <b id="expiry">--</b> · Strike: <b id="atmStrike">--</b></div><div class="option-pair"><div class="option-box ce"><label>CALL (CE)</label><b id="callPremium">--</b><small id="callPremiumChange">--</small></div><div class="option-box pe"><label>PUT (PE)</label><b id="putPremium">--</b><small id="putPremiumChange">--</small></div></div></article>
+    <article class="panel"><div class="section-title">PRICE RANGE — LOW / MEDIUM / HIGH</div><div class="range-row"><b>PREVIOUS DAY</b><span id="prevRange">-- / -- / --</span></div><div class="range-row"><b>TODAY</b><span id="todayRange">-- / -- / --</span></div><div class="subline" id="rangeNote">Range values load from completed candles.</div></article>
+  </section>
+
+  <section class="panel"><div class="section-title">SUPPORT & RESISTANCE (PREVIOUS DAY PIVOT)</div><div class="levels-grid" id="pivotGrid"><div><label>S3</label><b>--</b></div><div><label>S2</label><b>--</b></div><div><label>S1</label><b>--</b></div><div class="pivot"><label>PIVOT</label><b>--</b></div><div><label>R1</label><b>--</b></div><div><label>R2</label><b>--</b></div><div><label>R3</label><b>--</b></div></div></section>
+
+  <section class="panel"><div class="section-title">NIFTY TECHNICAL DATA</div><div class="table-wrap"><table><thead><tr><th>INDICATOR</th><th>VALUE</th><th>STATUS</th></tr></thead><tbody id="indicatorRows"><tr><td colspan="3" class="empty">Waiting for market data…</td></tr></tbody></table></div></section>
+
+  <section class="panel"><div class="section-title">ATM ±2 OPTION CHAIN</div><div class="subline">Nearest expiry · five strikes around ATM</div><div class="table-wrap"><table><thead><tr><th>STRIKE</th><th>CALL OI</th><th>CALL ΔOI</th><th>PUT ΔOI</th><th>PUT OI</th></tr></thead><tbody id="strikeRows"><tr><td colspan="5" class="empty">Waiting for option chain…</td></tr></tbody></table></div></section>
+  <footer class="foot"><span id="lastUpdated">Last updated: --</span><span id="dataSource">Data source: Upstox API when connected</span><span>Scores are technical alignment, not win probability · No order placement</span></footer>
+</main>
+
+<div id="settingsModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><b>Connection Settings</b><button id="closeSettings" class="icon-btn">✕</button></div><p>Paste your Upstox daily access token. It is saved on this computer by the local server and is never returned to the browser.</p><label for="upstoxToken">Upstox Access Token (local computer)</label><input id="upstoxToken" type="password" autocomplete="off" placeholder="Paste daily access token"><label for="apiKeyInput">AJS API Key (public deployment only)</label><input id="apiKeyInput" type="password" autocomplete="off" placeholder="Optional deployment key"><div class="modal-actions"><button id="removeToken" class="btn btn-danger">Remove Token</button><button id="saveToken" class="btn btn-primary">Verify & Save</button></div><div id="settingsMessage" class="settings-message">Checking connection…</div></div></div>
+<script src="/nifty-dashboard.js" defer></script>
+</body></html>
